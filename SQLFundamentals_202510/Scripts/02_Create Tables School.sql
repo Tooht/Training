@@ -1,0 +1,52 @@
+/****** Object:  Table [dbo].[Aluos_tbl]    Script Date: 08/08/2025 22:55:10 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [school].[Aluos_tbl](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Nome] [varchar](20) NULL,
+	[DataNascimento] [date] NULL,
+	[Cidade_ID] [int] NULL,
+	[DataMatricula] [datetime] NULL DEFAULT (GETDATE()),
+ CONSTRAINT [PK_Aluos_tbl] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [school].[Cidades_tbl](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Cidade] [varchar](200) NULL,
+ CONSTRAINT [PK_Cidades_tbl] PRIMARY KEY CLUSTERED 
+ (
+	[ID] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [school].[Disciplinas_tbl](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Disciplina] [varchar](200) NULL,
+	[Formador] [nvarchar](200) NULL,
+ CONSTRAINT [PK_Disciplinas_tbl] PRIMARY KEY CLUSTERED 
+ (
+	[ID] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [school].[Turmas_tbl](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Turma] [varchar](2) NULL,
+	[FormadorResponsavel] [nvarchar](200) NULL,
+ CONSTRAINT [PK_Turmas_tbl] PRIMARY KEY CLUSTERED 
+ (
+	[ID] ASC
+)WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
